@@ -18,50 +18,46 @@ import androidx.compose.ui.unit.sp
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         setContent {
             MaterialTheme {
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = Color(0xFF10101C)
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(Color(0xFF10101C))
+                        .padding(24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
                 ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(24.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center
+                    Text(
+                        text = "QUICK EDIT AI",
+                        fontSize = 30.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFFB68CFF)
+                    )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    Text(
+                        text = "CREATE WITHOUT LIMITS",
+                        color = Color.White
+                    )
+
+                    Spacer(modifier = Modifier.height(40.dp))
+
+                    Button(
+                        onClick = {},
+                        shape = RoundedCornerShape(16.dp)
                     ) {
-                        Text(
-                            "QUICK EDIT AI",
-                            color = Color(0xFFB68CFF),
-                            fontSize = 30.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-
-                        Spacer(Modifier.height(12.dp))
-
-                        Text(
-                            "CREATE WITHOUT LIMITS",
-                            color = Color.White,
-                            fontSize = 14.sp
-                        )
-
-                        Spacer(Modifier.height(45.dp))
-
-                        Button(
-                            onClick = {},
-                            shape = RoundedCornerShape(16.dp)
-                        ) {
-                            Text("START EDITING")
-                        }
-
-                        Spacer(Modifier.height(18.dp))
-
-                        Text(
-                            "Professional Video Editor",
-                            color = Color.LightGray
-                        )
+                        Text("START EDITING")
                     }
+
+                    Spacer(modifier = Modifier.height(20.dp))
+
+                    Text(
+                        text = "Professional Video Editor",
+                        color = Color.LightGray
+                    )
                 }
             }
         }
