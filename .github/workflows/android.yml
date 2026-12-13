@@ -1,10 +1,9 @@
 
-name: QUICK EDIT AI - Android Build
+name: QUICK EDIT AI APK
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -12,44 +11,31 @@ permissions:
 
 jobs:
   build:
-    name: Build APK
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Java 17
+      - name: Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Install Gradle
+      - name: Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
 
-      - name: Check Android SDK
-        run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
-          ls -la "$ANDROID_HOME"
-          ls -la "$ANDROID_HOME/platforms" || true
-
-      - name: Build QUICK EDIT AI
-        run: |
-          gradle assembleDebug --stacktrace --info
+      - name: Build APK
+        run: gradle assembleDebug --stacktrace
 
       - name: Upload APK
-        if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: QUICK-EDIT-AI-APK
+          name: QUICK-EDIT-AI
           path: app/build/outputs/apk/debug/app-debug.apk
-
-      - name: Save error logs
-        if: failure()
-        run: |
-          echo "BUILD FAILED"
-          gradle --version
