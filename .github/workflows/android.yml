@@ -1,32 +1,39 @@
 
+
 name: Build QUICK EDIT AI
 
 on:
-  workflow_dispatch:
   push:
     branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: Setup Java
+      - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      
-         
-
-      - name: Setup Gradle
+      - name: Setup Gradle 8.11.1
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
+
+      - name: Check Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "Android SDK ready"
+          ls "$ANDROID_HOME"
 
       - name: Build APK
         run: gradle assembleDebug
@@ -34,5 +41,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: QUICK-EDIT-AI-APK
+          name: QUICK-EDIT-AI
           path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
